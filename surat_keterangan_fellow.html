@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Rekomendasi Fellowship - IDI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://idi-batam.com/idicabang/surat_ppds.css?v=6" rel="stylesheet">
+</head>
+<body>
+
+    <div class="status-banner no-print d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div id="statusSyncFellow" class="mb-0">
+            <span class="spinner-border spinner-border-sm me-1"></span>
+            Menghubungkan ke MySQL, menyusun data rekomendasi Fellowship resmi...
+        </div>
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" onclick="window.print()">
+            <i class="bi bi-printer-fill me-1"></i> Cetak / Save as PDF
+        </button>
+    </div>
+
+    <div class="kertas-surat" id="lembarSurat">
+        <!-- Kop Surat Lengkap -->
+        <div class="kop-surat">
+            <img id="felLogoBrand" src="https://googleusercontent.com" alt="Logo IDI" class="kop-logo">
+            <div class="kop-teks">
+                <div class="judul-induk">IKATAN DOKTER INDONESIA</div>
+                <div class="sub-eng">(The Indonesian Medical Association)</div>
+                <div class="cabang" id="felNamaBrand">CABANG BATAM</div>
+                <p class="alamat" id="alamatSekretariatKop">
+                    <span id="felAlamatSekretariat">Sekretariat : -</span><br>
+                    <span id="felKontakBaris">Telp. -, Email: - / Website : -</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Judul & Nomor -->
+        <div class="judul-surat">
+            <h3>SURAT REKOMENDASI / KETERANGAN FELLOWSHIP</h3>
+            <div class="nomor-surat" id="felNomorSurat">Nomor : ----/IDI-CBTM/KETUA-1/KET/---/----</div>
+        </div>
+
+        <!-- Isi Surat -->
+        <div class="isi-surat">
+            <p class="mb-2">
+                Yang bertanda tangan di bawah ini, Ketua <span id="felTeksCabangKetua">IDI Cabang</span> menerangkan bahwa dokter yang tercantum di bawah ini merupakan anggota resmi <span id="felTeksCabangAsal">IDI Cabang</span> yang mengajukan rekomendasi untuk mengikuti pendidikan program Fellowship:
+            </p>
+
+            <table class="tabel-biodata">
+                <tr>
+                    <td class="label-col">Nama</td>
+                    <td class="sep-col">:</td>
+                    <td class="fw-bold" id="felNamaDokter">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Tempat/Tanggal Lahir</td>
+                    <td class="sep-col">:</td>
+                    <td id="felTtlDokter">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Alamat Rumah</td>
+                    <td class="sep-col">:</td>
+                    <td id="felAlamatDokter">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">NPA IDI</td>
+                    <td class="sep-col">:</td>
+                    <td id="felNpaDokter">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Nomor STR</td>
+                    <td class="sep-col">:</td>
+                    <td id="felStrDokter">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Program / Bidang Fellowship</td>
+                    <td class="sep-col">:</td>
+                    <td class="fw-bold" id="felProgramDokter">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Institusi / Rumah Sakit Tujuan</td>
+                    <td class="sep-col">:</td>
+                    <td class="fw-bold" id="felTujuanDokter">-</td>
+                </tr>
+            </table>
+
+            <p class="mb-2">
+                Bahwa yang bersangkutan selama menjadi anggota <span id="felTeksCabangAnggota">IDI Cabang</span> memiliki reputasi profesi yang baik, senantiasa mematuhi AD/ART organisasi, serta menjunjung tinggi Etika Kedokteran Indonesia:
+            </p>
+
+            <ol class="daftar-poin">
+                <li>Telah melunasi kewajiban iuran keanggotaan IDI secara tertib.</li>
+                <li>Telah melaksanakan semua kewajiban administrasi organisasi.</li>
+                <li>Tidak sedang menjalani sanksi ataupun sengketa pelanggaran kode etik kedokteran.</li>
+                <li>Rekomendasi ini diberikan khusus sebagai pengantar mengikuti program pendidikan Fellowship.</li>
+            </ol>
+
+            <p class="mb-2">
+                Demikian surat keterangan rekomendasi ini diterbitkan untuk dapat dipergunakan sebagaimana mestinya.
+            </p>
+
+            <!-- Tanda Tangan & QR -->
+            <div class="area-ttd-wrapper">
+                <div class="qr-validasi-box">
+                    <img id="felQrValidasi" src="" alt="Validasi QR Code">
+                    <span>Scan untuk Validasi</span>
+                </div>
+
+                <div class="blok-ketua">
+                    <div id="felKotaTanggal">Batam, --/--/----</div>
+                    <div id="felJabatanKetua">Ketua Cabang Batam,</div>
+                    <div class="ttd-stempel-container">
+                        <img id="felImgTtd" src="" alt="TTD KETUA" class="img-ttd d-none">
+                        <img id="felImgStempel" src="" alt="STEMPEL INSTITUSI" class="img-stempel d-none">
+                    </div>
+                    <div class="nama-ketua" id="felNamaKetua">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panduan-container no-print">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold">
+                PANDUAN AMAN MENYIMPAN DOKUMEN (SAVE AS PDF)
+            </div>
+            <div class="card-body small">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">💻 Melalui Komputer / Desktop:</h6>
+                        <ol class="mb-0 ps-3">
+                            <li>Tekan tombol kombinasi <strong>Ctrl + P</strong> (Windows) atau <strong>Cmd + P</strong> (Mac).</li>
+                            <li>Pada pilihan <em>Destination / Printer</em>, pilih opsi <strong>"Save as PDF"</strong> atau <strong>"Simpan sebagai PDF"</strong>.</li>
+                            <li>Buka menu <em>More Settings</em>, pastikan opsi <strong>"Background graphics"</strong> dicentang agar stempel &amp; TTD muncul.</li>
+                            <li>Hilangkan centang pada <strong>"Headers and footers"</strong> agar teks URL browser tidak ikut tercetak.</li>
+                            <li>Klik tombol <strong>Save / Simpan</strong> dan tentukan folder penyimpanan Anda.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">📱 Melalui HP Android:</h6>
+                        <ol class="mb-0 ps-3">
+                            <li>Ketuk ikon <strong>Menu Tiga Titik (⋮)</strong> di pojok kanan atas browser Google Chrome / bawaan HP.</li>
+                            <li>Pilih menu <strong>Share / Bagikan...</strong>, lalu ketuk opsi ikon <strong>Print / Cetak</strong>.</li>
+                            <li>Di bagian atas layar, ketuk menu dropdown printer dan pilih opsi <strong>"Save as PDF"</strong>.</li>
+                            <li>Ketuk ikon lingkaran hijau/biru bertuliskan <strong>PDF</strong> untuk mengunduh dokumen.</li>
+                            <li>Simpan file dokumen resmi ke dalam folder <em>Download</em> atau penyimpanan lokal ponsel Anda.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="https://idi-batam.com/idicabang/surat_fellowship.js?v=1"></script>
+</body>
+</html>

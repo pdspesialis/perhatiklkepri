@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuitansi Pembayaran Iuran</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #1e293b;
+        }
+        .kuitansi-box {
+            max-width: 820px;
+            margin: 24px auto;
+            background: #ffffff;
+            border: 2px solid #0f172a;
+            border-radius: 12px;
+            padding: 28px 34px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+        .kop-header {
+            border-bottom: 3px double #0f172a;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+        .box-terbilang {
+            background-color: #f8fafc;
+            border: 1px dashed #64748b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-style: italic;
+            font-weight: 600;
+        }
+        .box-nominal {
+            display: inline-block;
+            background: #ecfdf5;
+            border: 2px solid #059669;
+            color: #065f46;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+                .ttd-area {
+            position: relative;
+            height: 135px;
+            margin: 8px 0;
+        }
+        .img-ttd {
+            height: 140px;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+        }
+        .img-stempel {
+            height: 120px;
+            object-fit: contain;
+            position: absolute;
+            left: 50%;
+            top: 4px;
+            transform: translateX(-85%);
+            opacity: 0.85;
+            z-index: 1;
+        }
+
+        @media print {
+            body { background: #ffffff; }
+            .no-print { display: none !important; }
+            .kop-header {
+                flex-direction: row !important;
+            }
+            .kuitansi-box {
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Status Loading -->
+    <div id="statusSyncKuitansi" class="alert alert-info text-center small my-3 no-print">
+        <span class="spinner-border spinner-border-sm me-1"></span> Menghubungkan ke MySQL, menyinkronkan data kuitansi resmi...
+    </div>
+
+    <!-- Lembar Kuitansi Utama -->
+    <div class="kuitansi-box">
+
+        <div class="kop-header d-flex flex-column flex-sm-row align-items-center gap-3 text-center">
+            <img id="kuitansiLogoBrand" src="https://googleusercontent.com" 
+                 alt="Logo" class="flex-shrink-0" style="width: 74px; height: 74px; object-fit: contain;">
+            <div class="flex-grow-1 text-center">
+                <h2 class="fw-bold text-uppercase mb-1" id="kuitansiNamaBrand" style="letter-spacing: 0.6px; font-size: 1.45rem;">
+                    IKATAN DOKTER INDONESIA
+                </h2>
+                <div class="small text-secondary" id="kuitansiAlamatSekretariat">Sekretariat : -</div>
+                <div class="small text-secondary" id="kuitansiKontakBaris">Telp. - , Email: - / Website : -</div>
+            </div>
+        </div>
+
+
+        <div class="text-center mb-3">
+            <span class="badge bg-dark text-white px-3 py-1.5 fs-6 text-uppercase" style="letter-spacing: 1.5px;">
+                KUITANSI PEMBAYARAN IURAN
+            </span>
+        </div>
+
+        <!-- Tabel Rincian Kuitansi -->
+        <table class="table table-borderless align-middle mb-3" style="font-size: 0.95rem;">
+            <tr>
+                <td width="26%" class="fw-semibold text-secondary py-1">No</td>
+                <td width="3%" class="py-1">:</td>
+                <td class="fw-bold font-monospace py-1" id="kuitansiNo">#------</td>
+            </tr>
+            <tr>
+                <td class="fw-semibold text-secondary py-1">Telah Terima Dari</td>
+                <td class="py-1">:</td>
+                <td class="fw-bold text-uppercase py-1" id="kuitansiNamaDokter">dr. ----------</td>
+            </tr>
+            <tr>
+                <td class="fw-semibold text-secondary py-1">Uang Sejumlah</td>
+                <td class="py-1">:</td>
+                <td class="py-1">
+                    <div class="box-terbilang" id="kuitansiTerbilang">---------------- Rupiah</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="fw-semibold text-secondary py-1">Untuk Pembayaran</td>
+                <td class="py-1">:</td>
+                <td class="fw-bold text-uppercase py-1" id="kuitansiUntukPembayaran">IURAN IDI PERIODE ---</td>
+            </tr>
+            <tr>
+                <td class="fw-semibold text-secondary py-1">Tanggal Bayar</td>
+                <td class="py-1">:</td>
+                <td class="fw-semibold font-monospace py-1" id="kuitansiTanggalBayar">-- ------ ----</td>
+            </tr>
+        </table>
+
+        <!-- Nominal & Pengesahan TTD Ketua + QR Validasi -->
+        <div class="row align-items-end mt-4 pt-2">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <div class="box-nominal mb-3">
+                    <h3 class="mb-0 font-monospace fw-bold" id="kuitansiNominalRp">Rp. 0,00</h3>
+                </div>
+                <div>
+                    <img id="kuitansiQrValidasi" src="" alt="Validasi QR Code" class="border rounded p-1 bg-white" style="width: 86px; height: 86px;">
+                    <small class="d-block text-muted font-monospace mt-1" style="font-size: 0.68rem;">Scan QR untuk validasi keaslian</small>
+                </div>
+            </div>
+
+            <div class="col-md-6 text-center">
+                <div class="small fw-semibold mb-1" id="kuitansiKotaTanggal">--/--/----</div>
+                <div class="small text-muted">Ketua,</div>
+                <div class="ttd-area">
+                    <img id="kuitansiImgTtd" src="https://googleusercontent.com" alt="TTD KETUA" class="img-ttd">
+                    <img id="kuitansiImgStempel" src="https://googleusercontent.com" alt="STEMPEL INSTITUSI" class="img-stempel">
+                </div>
+                <div class="fw-bold text-decoration-underline small" id="kuitansiNamaKetua">-</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panduan Cetak / Save As PDF (Tidak Ikut Tercetak) -->
+    <div class="kuitansi-box no-print bg-light border-secondary-subtle">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold text-dark mb-0"><i class="bi bi-printer-fill me-1 text-primary"></i> PANDUAN AMAN MENYIMPAN DOKUMEN (SAVE AS PDF)</h6>
+            <button type="button" class="btn btn-sm btn-primary fw-bold rounded-pill px-3" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Cetak / Save PDF Sekarang
+            </button>
+        </div>
+        <div class="row g-3 small text-secondary">
+            <div class="col-md-6">
+                <strong class="text-dark d-block mb-1">💻 Melalui Komputer / Desktop:</strong>
+                <ol class="ps-3 mb-0">
+                    <li>Tekan tombol <strong>Ctrl + P</strong> (Windows) atau <strong>Cmd + P</strong> (Mac).</li>
+                    <li>Pilih opsi <strong>"Save as PDF"</strong> atau <strong>"Simpan sebagai PDF"</strong>.</li>
+                    <li>Buka <em>More Settings</em>, centang <strong>"Background graphics"</strong> agar stempel & TTD muncul.</li>
+                    <li>Hilangkan centang pada <strong>"Headers and footers"</strong> lalu klik <strong>Save</strong>.</li>
+                </ol>
+            </div>
+            <div class="col-md-6">
+                <strong class="text-dark d-block mb-1">📱 Melalui HP Android:</strong>
+                <ol class="ps-3 mb-0">
+                    <li>Ketuk ikon <strong>Menu Tiga Titik (⋮)</strong> di pojok kanan atas browser.</li>
+                    <li>Pilih <strong>Share / Bagikan...</strong> lalu ketuk ikon <strong>Print / Cetak</strong>.</li>
+                    <li>Pilih <strong>"Save as PDF"</strong> lalu ketuk tombol <strong>PDF</strong> untuk mengunduh.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="https://idi-batam.com/idicabang/kuitansi.js"></script>
+</body>
+</html>

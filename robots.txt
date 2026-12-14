@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tanjungpinang.cabangidi.workers.dev/sitemap.xml

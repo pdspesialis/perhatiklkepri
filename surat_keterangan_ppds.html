@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Keterangan Rekomendasi PPDS - IDI Batam</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://idi-batam.com/idicabang/surat_ppds.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Bar Status & Tombol Cetak -->
+    <div class="status-banner no-print d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span id="statusSyncPpds">
+            <span class="spinner-border spinner-border-sm me-1"></span>
+            Menghubungkan ke MySQL, menyusun data rekomendasi PPDS resmi...
+        </span>
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" onclick="window.print()">
+            <i class="bi bi-printer-fill me-1"></i> Cetak / Save as PDF
+        </button>
+    </div>
+
+    <!-- Lembar Kertas Surat A4 -->
+    <div class="kertas-surat" id="lembarSurat">
+         <div class="kop-surat">
+            <img id="ppdsLogoBrand" src="https://googleusercontent.com" alt="Logo" class="kop-logo">
+            <div class="kop-teks">
+                <div class="judul-induk"><b>IKATAN DOKTER INDONESIA</b></div>
+                <div class="sub-eng">(The Indonesian Medical Association)</div>
+                <div class="cabang" id="ppdsNamaBrand"></div>
+                <p class="alamat" id="alamatSekretariatKop">
+                    <span id="ppdsAlamatSekretariat"></span><br>
+                    <span id="ppdsKontakBaris"></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Judul & Nomor -->
+        <div class="judul-surat">
+            <h3>SURAT REKOMENDASI / KETERANGAN PPDS</h3>
+            <div class="nomor-surat" id="nomorSuratTeks"></div>
+        </div>
+
+        <!-- Isi Surat -->
+        <div class="isi-surat">
+            <p class="mb-2">
+    Yang bertanda tangan di bawah ini, Ketua <span id="ppdsTeksCabangKetua">IDI Cabang</span> menerangkan bahwa dokter yang tercantum di bawah ini merupakan anggota resmi <span id="ppdsTeksCabangAsal">IDI Cabang</span> yang mengajukan rekomendasi untuk melanjutkan pendidikan:
+</p>
+
+
+            <table class="tabel-biodata">
+                <tr>
+                    <td class="label-col">Nama</td>
+                    <td class="sep-col">:</td>
+                    <td class="fw-bold" id="valNama">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Tempat/Tanggal Lahir</td>
+                    <td class="sep-col">:</td>
+                    <td id="valTtl">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Alamat Rumah</td>
+                    <td class="sep-col">:</td>
+                    <td id="valAlamat">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">NPA IDI</td>
+                    <td class="sep-col">:</td>
+                    <td id="valNpa">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Nomor STR</td>
+                    <td class="sep-col">:</td>
+                    <td id="valStr">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Program Studi / Jurusan</td>
+                    <td class="sep-col">:</td>
+                    <td class="fw-bold" id="valProdi">-</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Universitas Tujuan</td>
+                    <td class="sep-col">:</td>
+                    <td class="fw-bold" id="valUniversitas">-</td>
+                </tr>
+            </table>
+
+            <p class="mb-2">
+    Bahwa yang bersangkutan selama menjadi anggota <span id="ppdsTeksCabangAnggota">IDI Cabang</span> memiliki reputasi profesi yang baik, senantiasa mematuhi AD/ART organisasi, serta menjunjung tinggi Etika Kedokteran Indonesia:
+</p>
+
+
+            <ol class="daftar-poin">
+                <li>Telah melunasi kewajiban iuran keanggotaan IDI secara tertib.</li>
+                <li>Telah melaksanakan semua kewajiban administrasi organisasi.</li>
+                <li>Tidak sedang menjalani sanksi ataupun sengketa pelanggaran kode etik kedokteran.</li>
+                <li>Rekomendasi ini diberikan khusus sebagai pengantar seleksi Program Pendidikan Dokter Spesialis (PPDS).</li>
+            </ol>
+
+            <p>
+                Demikian surat keterangan rekomendasi ini diterbitkan untuk dapat dipergunakan sebagaimana mestinya.
+            </p>
+
+            <!-- Tanda Tangan & QR -->
+            <div class="area-ttd-wrapper">
+                <div class="qr-validasi-box">
+                    <img id="qrValidasiImg" src="" alt="Validasi QR Code">
+                    <span>Scan untuk Validasi</span>
+                </div>
+
+                <div class="blok-ketua">
+                    <div id="tempatTanggalSurat">Batam, --/--/----</div>
+                    <div id="jabatanKetuaTeks">Ketua IDI Cabang Batam</div>
+                    <div class="ttd-stempel-container">
+                        <img id="imgTtdKetua" src="https://googleusercontent.com" alt="TTD KETUA" class="img-ttd">
+                        <img id="imgStempel" src="https://googleusercontent.com" alt="STEMPEL INSTITUSI" class="img-stempel">
+                    </div>
+                    <div class="nama-ketua" id="namaKetuaTeks">dr. Dino Gagah Prihadianto, SpOG, MKes, FMAS, FAGS</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panduan Save as PDF -->
+    <div class="panduan-container no-print">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold">
+                PANDUAN AMAN MENYIMPAN DOKUMEN (SAVE AS PDF)
+            </div>
+            <div class="card-body small">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">💻 Melalui Komputer / Desktop:</h6>
+                        <ol class="mb-0 ps-3">
+                            <li>Tekan tombol kombinasi <strong>Ctrl + P</strong> (Windows) atau <strong>Cmd + P</strong> (Mac).</li>
+                            <li>Pada pilihan <em>Destination / Printer</em>, pilih opsi <strong>"Save as PDF"</strong> atau <strong>"Simpan sebagai PDF"</strong>.</li>
+                            <li>Buka menu <em>More Settings</em>, pastikan opsi <strong>"Background graphics"</strong> dicentang agar stempel &amp; TTD muncul.</li>
+                            <li>Hilangkan centang pada <strong>"Headers and footers"</strong> agar teks URL browser tidak ikut tercetak.</li>
+                            <li>Klik tombol <strong>Save / Simpan</strong> dan tentukan folder penyimpanan Anda.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">📱 Melalui HP Android:</h6>
+                        <ol class="mb-0 ps-3">
+                            <li>Ketuk ikon <strong>Menu Tiga Titik (⋮)</strong> di pojok kanan atas browser Google Chrome / bawaan HP.</li>
+                            <li>Pilih menu <strong>Share / Bagikan...</strong>, lalu ketuk opsi ikon <strong>Print / Cetak</strong>.</li>
+                            <li>Di bagian atas layar, ketuk menu dropdown printer dan pilih opsi <strong>"Save as PDF"</strong>.</li>
+                            <li>Ketuk ikon lingkaran hijau/biru bertuliskan <strong>PDF</strong> untuk mengunduh dokumen.</li>
+                            <li>Simpan file dokumen resmi ke dalam folder <em>Download</em> atau penyimpanan lokal ponsel Anda.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://idi-batam.com/idicabang/surat_ppds.js" type="module"></script>
+</body>
+</html>
