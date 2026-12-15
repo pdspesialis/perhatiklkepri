@@ -47,99 +47,6 @@
         </form>
     </div>
 </div>
-
-<script>
-(function() {
-    const overlay = document.getElementById("overlayLoginAdminBaksos");
-    const formLogin = document.getElementById("formLoginAdminBaksos");
-    const alertBox = document.getElementById("alertLoginBaksos");
-
-    // 1. Jika admin sudah login di sesi tab ini, langsung buka kunci layar
-    if (sessionStorage.getItem("admin_is_logged") === "true") {
-        if (overlay) overlay.classList.add("d-none");
-        return;
-    }
-
-    // 2. Tangani submit form login
-    if (formLogin) {
-        formLogin.addEventListener("submit", function(e) {
-            e.preventDefault();
-            const btn = document.getElementById("btnSubmitLoginBaksos");
-            const waVal = document.getElementById("loginWaAdminBaksos").value.trim();
-            const passVal = document.getElementById("loginPassAdminBaksos").value;
-
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Memverifikasi...`;
-            }
-
-            // Sesuaikan endpoint dengan folder PHP server Anda (misal: https://idi-batam.com)
-            const apiBase = (typeof endpoint !== "undefined" ? endpoint : "https://idi-batam.com/idicabang").replace(/\/*$/, "");
-            const fd = new FormData();
-            fd.append("wa", waVal);
-            fd.append("password", passVal);
-
-            fetch(`${apiBase}/proses.php?aksi=login_admin_baksos`, {
-                method: "POST",
-                credentials: "include",
-                body: fd
-            })
-            .then(r => r.json())
-            .then(res => {
-                if (res.status === "success") {
-                    sessionStorage.setItem("admin_is_logged", "true");
-                    sessionStorage.setItem("admin_nama_user", res.nama);
-                    sessionStorage.setItem("admin_level", res.level);
-                    if (overlay) overlay.classList.add("d-none");
-                    if (typeof muatDaftarBaksos === "function") muatDaftarBaksos();
-                } else {
-                    alertBox.innerHTML = `<div class="alert alert-danger py-2 mb-2">${res.message}</div>`;
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Panel Baksos`;
-                    }
-                }
-            })
-            .catch(err => {
-                alertBox.innerHTML = `<div class="alert alert-danger py-2 mb-2">Gagal terhubung ke server otentikasi.</div>`;
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Panel Baksos`;
-                }
-            });
-        });
-    }
-})();
-
-window.logoutAdminBaksos = function() {
-    if (!confirm("Keluar dari Panel Admin Baksos?")) return;
-
-    const apiBase = (typeof endpoint !== "undefined" ? endpoint : "https://idi-batam.com/idicabang").replace(/\/*$/, "");
-
-    // 1. Hancurkan sesi PHP di server
-    fetch(`${apiBase}/proses.php?aksi=logout_destroy_session`, {
-        method: "GET",
-        credentials: "include"
-    })
-    .finally(() => {
-        // 2. Bersihkan status login di browser
-        sessionStorage.removeItem("admin_is_logged");
-        sessionStorage.removeItem("admin_nama_user");
-        sessionStorage.removeItem("admin_level");
-
-        // 3. Kunci kembali layar & tampilkan form login
-        const overlay = document.getElementById("overlayLoginAdminBaksos");
-        if (overlay) {
-            overlay.classList.remove("d-none");
-            document.getElementById("formLoginAdminBaksos")?.reset();
-        } else {
-            window.location.reload();
-        }
-    });
-};
-
-</script>
-
     <div class="container my-2">
 	     <div class="mb-3">
         <a href="/index.html" class="btn btn-sm btn-outline-secondary fw-semibold d-inline-flex align-items-center gap-1">
@@ -254,7 +161,7 @@ window.logoutAdminBaksos = function() {
 
     <!-- Bootstrap 5 Bundle dengan Popper JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://idi-batam.com/pdsp/admin-baksos-app.js"></script>
+<script type="module" src="https://idi-batam.com/pdsp/admin-baksos-app.js?v=1"></script>
      
 
 
