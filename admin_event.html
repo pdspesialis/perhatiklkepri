@@ -344,6 +344,33 @@
         Centang satu atau lebih sesi. Nominal biaya di bawah otomatis dijumlahkan, namun tetap dapat Anda ubah manual.
     </div>
 </div>
+                            <!-- Pilihan Diskon Otomatis & Kode Promo (Versi Admin) -->
+<div class="row g-2 mb-3">
+    <div class="col-md-6">
+        <div class="border rounded-3 p-2 bg-light h-100">
+            <div class="form-check mb-1">
+                <input class="form-check-input" type="checkbox" id="addAdminPakaiDiskon" onchange="hitungTotalBiayaKomponenAdmin()">
+                <label class="form-check-label fw-bold text-secondary small text-uppercase" for="addAdminPakaiDiskon">
+                    Terapkan Diskon Event
+                </label>
+            </div>
+            <div id="infoDiskonAdmin" class="small text-muted font-monospace">Memuat info diskon...</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="border rounded-3 p-2 bg-light h-100">
+            <label for="addAdminKodePromo" class="form-label fw-bold text-secondary small text-uppercase mb-1">
+                Kode Promo / Voucher
+            </label>
+            <div class="input-group input-group-sm">
+                <input type="text" class="form-control text-uppercase font-monospace" id="addAdminKodePromo" placeholder="Contoh: IDIBATAM50">
+                <button type="button" class="btn btn-outline-primary fw-bold" id="btnCekPromoAdmin" onclick="cekKodePromoAdmin()">Terapkan</button>
+            </div>
+            <div id="infoPromoAdmin" class="small text-muted font-monospace mt-1">Opsional</div>
+        </div>
+    </div>
+</div>
+
 
                             <!-- 7. NOMINAL HARGA -->
                             <div class="col-md-12 mb-2">
