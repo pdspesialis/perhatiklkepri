@@ -333,6 +333,20 @@
                                            oninput="if(this.value.startsWith('0')) { this.value = this.value.replace(/^0+/, ''); alert('Ketik nomor langsung tanpa angka 0 di awal'); }" required autocomplete="off">
                                 </div>
                             </div>
+                            <div class="mb-3">
+    <label for="addAdminPeriodeHarga" class="form-label fw-bold text-secondary small text-uppercase">
+        Periode Tarif (Early Bird / Reguler / Onsite)
+    </label>
+    <select class="form-select font-monospace" id="addAdminPeriodeHarga" onchange="hitungTotalBiayaKomponenAdmin(false)">
+        <option value="early">Early Bird</option>
+        <option value="reguler" selected>Reguler</option>
+        <option value="onsite">Onsite</option>
+    </select>
+    <div id="infoPeriodeHargaAdmin" class="form-text small text-muted">
+        Otomatis menyesuaikan tarif seluruh sesi yang dipilih.
+    </div>
+</div>
+
                         <div class="mb-3">
     <label class="form-label fw-bold text-secondary small text-uppercase">
         Komponen Acara / Sesi Tersedia
