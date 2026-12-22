@@ -566,6 +566,8 @@
                 <h5 class="modal-title fw-bold" id="judulModalDaftarPeran">
                     <i class="bi bi-person-lines-fill text-warning me-2"></i>Daftar Peran
                 </h5>
+                <button type="button" class="btn btn-warning btn-sm fw-bold ms-auto me-2" id="btnTambahAnggotaPeranModal" onclick="bukaFormTambahAnggotaPeran()">
+    + Tambah</button>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4 bg-light">
@@ -664,6 +666,60 @@
                 <button type="submit" class="btn btn-sm btn-danger fw-bold" id="btnKonfirmasiCancelAdmin">
                     Konfirmasi Cancel
                 </button>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="modal fade" id="modalTambahAnggotaPeran" tabindex="-1" aria-labelledby="judulModalTambahAnggotaPeran" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content border-0 shadow rounded-4" id="formTambahAnggotaPeran" onsubmit="simpanTambahAnggotaPeran(event)">
+            <div class="modal-header bg-dark text-white rounded-top-4">
+                <h6 class="modal-title fw-bold mb-0" id="judulModalTambahAnggotaPeran">Tambah Anggota Peran</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="mb-2">
+                    <label for="inputPeranTargetTambah" class="form-label small fw-bold text-secondary text-uppercase">Peran / Tab Sheet</label>
+                    <select class="form-select form-select-sm fw-bold" id="inputPeranTargetTambah">
+                        <option value="Panitia">Panitia</option>
+                        <option value="Moderator">Moderator</option>
+                        <option value="Narasumber">Narasumber</option>
+                        <option value="Tamu Undangan">Tamu Undangan</option>
+                        <option value="Utusan">Utusan</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label for="inputPeranNama" class="form-label small fw-bold text-secondary text-uppercase">Nama Lengkap</label>
+                    <input type="text" class="form-control form-control-sm" id="inputPeranNama" required>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6">
+                        <label for="inputPeranProfesi" class="form-label small fw-bold text-secondary text-uppercase">Profesi / Instansi</label>
+                        <input type="text" class="form-control form-control-sm" id="inputPeranProfesi" placeholder="Opsional">
+                    </div>
+                    <div class="col-6">
+                        <label for="inputPeranNpa" class="form-label small fw-bold text-secondary text-uppercase">NPA</label>
+                        <input type="text" class="form-control form-control-sm font-monospace" id="inputPeranNpa" placeholder="Opsional">
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label for="inputPeranNik" class="form-label small fw-bold text-secondary text-uppercase">NIK</label>
+                    <input type="text" class="form-control form-control-sm font-monospace" id="inputPeranNik" placeholder="Opsional">
+                </div>
+                <div class="row g-2 mb-1">
+                    <div class="col-6">
+                        <label for="inputPeranWa" class="form-label small fw-bold text-secondary text-uppercase">WhatsApp</label>
+                        <input type="text" class="form-control form-control-sm font-monospace" id="inputPeranWa" placeholder="081234567890">
+                    </div>
+                    <div class="col-6">
+                        <label for="inputPeranEmail" class="form-label small fw-bold text-secondary text-uppercase">Email</label>
+                        <input type="email" class="form-control form-control-sm" id="inputPeranEmail" placeholder="Opsional">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-sm btn-success fw-bold" id="btnSimpanAnggotaPeran">Simpan</button>
             </div>
         </form>
     </div>
