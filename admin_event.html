@@ -410,6 +410,54 @@
         </div>
     </div>
 </div>
+    <div class="modal fade" id="modalMetodeLunasAdmin" tabindex="-1" aria-labelledby="modalMetodeLunasAdminLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-dark text-white rounded-top-4">
+                <h6 class="modal-title fw-bold mb-0" id="modalMetodeLunasAdminLabel">
+                    <i class="bi bi-wallet2 text-warning me-2"></i>Pilih Status Pembayaran Peserta
+                </h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="d-grid gap-2 mb-3">
+                    <div class="border rounded-3 p-2 bg-light">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="radio" name="metodeLunasAdmin" id="radioMetodeJaminan" value="jaminan" checked>
+                            <label class="form-check-label fw-bold text-dark d-block" for="radioMetodeJaminan" style="cursor: pointer;">
+                                Lunas Jaminan Admin
+                                <small class="d-block fw-normal text-muted">Langsung tercatat lunas atas jaminan admin tanpa berkas struk.</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="border rounded-3 p-2 bg-light">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="radio" name="metodeLunasAdmin" id="radioMetodeStruk" value="struk">
+                            <label class="form-check-label fw-bold text-dark d-block" for="radioMetodeStruk" style="cursor: pointer;">
+                                Upload Bukti Struk
+                                <small class="d-block fw-normal text-muted">Lampirkan foto atau PDF bukti transfer peserta.</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="wadahInputStrukManualAdmin" class="d-none">
+                    <label for="inputFileStrukManualAdmin" class="form-label small fw-bold text-secondary text-uppercase">
+                        File Bukti Struk (JPG, PNG, WEBP, atau PDF, maks. 5 MB)
+                    </label>
+                    <input type="file" class="form-control form-control-sm" id="inputFileStrukManualAdmin" accept="image/jpeg,image/png,image/webp,application/pdf">
+                </div>
+            </div>
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-sm btn-success fw-bold" id="btnKonfirmasiSimpanManualAdmin">
+                    <i class="bi bi-check-circle-fill me-1"></i> Simpan Pendaftaran
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal fade" id="modalEditNametagAdmin" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-fullscreen modal-dialog-centered">
         <div class="modal-content border-0 bg-light shadow-lg rounded-4 overflow-hidden">
