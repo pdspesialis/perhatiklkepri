@@ -643,13 +643,21 @@
                 </h6>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
-            <div class="modal-body p-3">
-                <div class="small text-muted mb-2" id="infoPesertaCancelAdmin">-</div>
-                <label for="inputAlasanCancelAdmin" class="form-label small fw-bold text-secondary text-uppercase">
-                    Alasan Cancel
-                </label>
-                <textarea class="form-control form-control-sm" id="inputAlasanCancelAdmin" rows="3" maxlength="255" placeholder="Tulis alasan pembatalan pendaftaran..." required></textarea>
-            </div>
+<div class="modal-body p-3">
+    <div class="small text-muted mb-2" id="infoPesertaCancelAdmin">-</div>
+    <div class="small fw-bold text-secondary text-uppercase mb-1">Pilihan Alasan Cepat</div>
+    <div class="d-flex flex-wrap gap-1 mb-2" id="daftarAlasanCepatCancel">
+        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="pilihAlasanCepatCancel('Salah daftar / duplikat')">Salah daftar / duplikat</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="pilihAlasanCepatCancel('Batal hadir')">Batal hadir</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="pilihAlasanCepatCancel('Pindah jadwal / sesi')">Pindah jadwal / sesi</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="pilihAlasanCepatCancel('Pembayaran tidak diselesaikan')">Pembayaran tidak diselesaikan</button>
+    </div>
+    <label for="inputAlasanCancelAdmin" class="form-label small fw-bold text-secondary text-uppercase">
+        Alasan Cancel
+    </label>
+    <textarea class="form-control form-control-sm" id="inputAlasanCancelAdmin" rows="3" maxlength="255" placeholder="Tulis alasan pembatalan pendaftaran..." required></textarea>
+</div>
+
             <div class="modal-footer py-2">
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
                 <button type="submit" class="btn btn-sm btn-danger fw-bold" id="btnKonfirmasiCancelAdmin">
