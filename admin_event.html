@@ -462,6 +462,38 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="modalEditSponsorAdmin" tabindex="-1" aria-labelledby="modalEditSponsorAdminLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content border-0 shadow rounded-4" id="formEditSponsorAdmin" onsubmit="simpanEditSponsorAdmin(event)">
+            <div class="modal-header bg-dark text-white rounded-top-4">
+                <h6 class="modal-title fw-bold mb-0" id="modalEditSponsorAdminLabel">
+                    <i class="bi bi-building text-warning me-2"></i>Edit Data Sponsor Peserta
+                </h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="mb-2">
+                    <label for="editSponsorNama" class="form-label small fw-bold text-secondary text-uppercase">Sponsor</label>
+                    <input type="text" class="form-control form-control-sm" id="editSponsorNama" placeholder="Kosongkan jika tanpa sponsor">
+                </div>
+                <div class="mb-2">
+                    <label for="editSponsorPic" class="form-label small fw-bold text-secondary text-uppercase">PIC Sponsor</label>
+                    <input type="text" class="form-control form-control-sm" id="editSponsorPic" placeholder="Nama PIC sponsor">
+                </div>
+                <div class="mb-1">
+                    <label for="editSponsorWa" class="form-label small fw-bold text-secondary text-uppercase">WA Sponsor</label>
+                    <input type="text" class="form-control form-control-sm font-monospace" id="editSponsorWa" placeholder="Contoh: 081234567890">
+                </div>
+            </div>
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-sm btn-primary fw-bold" id="btnSimpanSponsorAdmin">
+                    Simpan Sponsor
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <div class="modal fade" id="modalEditNametagAdmin" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-fullscreen modal-dialog-centered">
