@@ -543,7 +543,14 @@
 
     <span id="labelKoordinatBingkaiNt" class="small font-monospace text-muted">Foto: (0, 0) | QR: (0, 0)</span>
 </div>
-
+    <div class="input-group input-group-sm w-auto">
+    <span class="input-group-text fw-bold">Ukuran Nama</span>
+    <input type="number" id="adminNtNamaSize" class="form-control font-monospace" style="width: 76px;" min="12" max="160" step="1" placeholder="Auto" oninput="ubahGayaNamaNametagAdmin()" disabled>
+</div>
+<div class="input-group input-group-sm w-auto">
+    <span class="input-group-text fw-bold">Warna</span>
+    <input type="color" id="adminNtNamaColor" class="form-control form-control-color" value="#1e293b" oninput="ubahGayaNamaNametagAdmin()" disabled>
+</div>
                         </div>
 
                         <div id="adminNtFeedback" class="small font-monospace fw-bold text-muted mb-3">Siap mengedit nametag.</div>
