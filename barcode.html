@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Manifes Peserta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        .baris-terpilih {
+            background-color: #fef08a !important;
+            border-left: 6px solid #dc2626 !important;
+            box-shadow: 0 2px 8px rgba(234, 179, 8, 0.35);
+        }
+        .baris-terpilih td {
+            background-color: #fef08a !important;
+            color: #1e293b !important;
+            font-weight: 700 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-4">
+    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+        <div class="card-header bg-dark text-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <span class="badge bg-warning text-dark font-monospace mb-1">MANIFES PESERTA TERDAFTAR (MYSQL LIVE 5s)</span>
+                <h5 class="fw-bold mb-0" id="judulEventBarcode">Memuat Event...</h5>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-success font-monospace px-2.5 py-2 rounded-pill" id="badgeSyncStatus">
+                    <i class="bi bi-arrow-repeat me-1"></i> Auto-Sync 5s
+                </span>
+                <span class="badge bg-secondary font-monospace px-3 py-2 rounded-pill" id="badgeTotalPeserta">
+                    Total: 0 Peserta
+                </span>
+            </div>
+        </div>
+
+        <div id="wadahKartuPemilik" class="d-none">
+            <div class="card-body bg-warning bg-opacity-25 border-bottom border-warning p-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="fs-1 text-success"><i class="bi bi-patch-check-fill"></i></div>
+                    <div>
+                        <div class="small text-uppercase fw-bold text-danger font-monospace" id="kartuInvLabel"></div>
+                        <h4 class="fw-bold text-dark mb-0" id="kartuNamaLabel">-</h4>
+                        <div class="small font-monospace text-secondary mt-1" id="kartuNikEmailLabel"></div>
+                        <div class="mt-2 d-flex flex-wrap gap-2">
+                            <span class="badge bg-success font-monospace px-2.5 py-1" id="kartuAbsenLabel"></span>
+                            <span class="badge bg-dark font-monospace px-2.5 py-1" id="kartuWaktuScanLabel"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="boxErrorBarcode" class="alert alert-danger rounded-4 shadow-sm fw-semibold d-none"></div>
+
+    <div id="boxTabelBarcode" class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" style="font-size: 0.9rem;">
+                <thead class="table-light text-uppercase small text-secondary">
+                    <tr>
+                        <th class="ps-3" style="width: 60px;">No</th>
+                        <th>Nama Lengkap</th>
+                        <th>NIK</th>
+                        <th>Email</th>
+                        <th>Tanggal Absen</th>
+                        <th class="text-center">Sertifikat</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyPesertaBarcode">
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">Memuat data peserta...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="https://idi-batam.com/pdsp/barcode.js"></script>
+</body>
+</html>
