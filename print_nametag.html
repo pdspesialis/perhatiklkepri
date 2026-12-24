@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cetak Massal Nametag — IDI Batam</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .halaman-cetak-a4 {
+            width: 210mm;
+            height: 297mm;
+            padding: 12mm 10mm;
+            margin: 20px auto;
+            background: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 12mm 10mm;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+
+        .canvas-nametag-container {
+            width: 90mm;
+            height: 130mm;
+            margin: 0 auto;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .canvas-nametag-container canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .invoice-tag-potong {
+            position: absolute;
+            top: 4px;
+            left: 6px;
+            font-family: monospace;
+            font-size: 9px;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1px 4px;
+            border-radius: 3px;
+            z-index: 5;
+        }
+
+        @media print {
+            body { background: none; background-color: #ffffff; }
+            .halaman-cetak-a4 {
+                margin: 0 !important;
+                box-shadow: none !important;
+                page-break-after: always !important;
+                padding: 12mm 10mm !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="no-print bg-dark text-white p-3 d-flex justify-content-between align-items-center shadow">
+    <div class="d-flex align-items-center gap-2">
+        <span class="fs-4">🖨️</span>
+        <div>
+            <strong class="d-block" id="judulPrintNametag">Pratinjau Cetak Massal Nametag (A4 — 4 Kartu/Lembar)</strong>
+            <small class="text-white-50" id="statusPrintNametag">Memuat konfigurasi event dan daftar peserta...</small>
+        </div>
+    </div>
+    <button type="button" class="btn btn-warning btn-lg fw-bold shadow-sm" id="btnPrintTrigger" onclick="window.print()" disabled>
+        <i class="bi bi-hourglass-split me-1"></i> Menyinkronkan Database...
+    </button>
+</div>
+
+<div id="wadahHalamanCetakA4"></div>
+
+<script type="module" src="https://idi-batam.com/pdsp/print_nametag.js"></script>
+</body>
+</html>
